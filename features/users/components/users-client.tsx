@@ -1,12 +1,7 @@
 'use client';
 
 import useSWR from 'swr';
-import {
-  ChangeEvent,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react';
+import { ChangeEvent, useCallback, useMemo } from 'react';
 import {
   useRouter,
   usePathname,
@@ -18,8 +13,7 @@ import {
   ArrowDownZAIcon,
 } from 'lucide-react';
 import { Container } from '@/components/ui/container';
-import { ApiUser } from '@/features/users/model/user';
-import fetcher from '@/lib/fetcher';
+import { EnrichedUser } from '@/features/users/schema/user';
 import {
   Table,
   TableHeader,
@@ -44,10 +38,8 @@ const UsersClient = ({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const { data, isLoading, error } = useSWR(
-    '/users',
-    fetcher<ApiUser[]>
-  );
+  const { data, isLoading, error } =
+    useSWR<EnrichedUser[]>('/users');
 
   const updateQueryParams = useCallback(
     (key: string, value: string) => {
@@ -163,6 +155,9 @@ const UsersClient = ({
                 >
                   <div className="flex items-center">
                     <span>Name</span>
+                    <span className="inline pl-1 md:hidden">
+                      & Email
+                    </span>
                     {initialSort === 'asc' ? (
                       <ArrowDownZAIcon className="w-3.h-3.5 mx-1 h-3.5 text-indigo-500" />
                     ) : initialSort === 'desc' ? (
@@ -172,30 +167,49 @@ const UsersClient = ({
                     )}
                   </div>
                 </TableHead>
-                <TableHead>Email</TableHead>
+                <TableHead className="hidden md:table-cell">
+                  Email
+                </TableHead>
                 <TableHead>Website</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {(items || []).map((user: ApiUser, idx) => {
-                return (
-                  <TableRow
-                    key={user.id}
-                    onClick={() =>
-                      router.push(`/users/${user.id}`)
-                    }
-                    className="cursor-pointer"
-                  >
-                    <TableCell>{user.name}</TableCell>
-                    <TableCell>{user.email}</TableCell>
-                    <TableCell>{user.website}</TableCell>
-                  </TableRow>
-                );
-              })}
+              {(items || []).map(
+                (user: EnrichedUser, idx) => {
+                  return (
+                    <TableRow
+                      key={user.id}
+                      onClick={() =>
+                        router.push(`/users/${user.id}`)
+                      }
+                      className="cursor-pointer"
+                    >
+                      <TableCell>
+                        <div className="flex items-center space-x-1">
+                          {/* <span className="inline-block size-2 rounded-full bg-indigo-400" /> */}
+                          <p className="text-sm font-medium">
+                            {user.name}
+                          </p>
+                        </div>
+                        <p className="text-muted-foreground block text-sm md:hidden">
+                          {user.email}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-indigo-500">{`${user.activity.completedTodos} posts • ${user.activity.completedTodos} completed • ${user.activity.pendingTodos} pending`}</p>
+                      </TableCell>
+                      <TableCell className="hidden md:table-cell">
+                        {user.email}
+                      </TableCell>
+                      <TableCell>{user.website}</TableCell>
+                    </TableRow>
+                  );
+                }
+              )}
             </TableBody>
           </Table>
         </div>
       </div>
+
+      {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
     </Container>
   );
 };

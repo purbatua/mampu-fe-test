@@ -1,7 +1,10 @@
 import { z } from 'zod';
 
 import fetcher from '@/lib/fetcher';
-import { apiUserSchema, type ApiUser } from '../model/user';
+import {
+  apiUserSchema,
+  type ApiUser,
+} from '../schema/user';
 
 const apiUsersSchema = z.array(apiUserSchema);
 

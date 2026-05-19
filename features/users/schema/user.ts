@@ -1,3 +1,5 @@
+import { ApiPost } from '@/features/posts/schema/post';
+import { ApiTodo } from '@/features/todos/schema/todo';
 import { z } from 'zod';
 
 export const apiUserSchema = z.object({
@@ -25,3 +27,15 @@ export const apiUserSchema = z.object({
 });
 
 export type ApiUser = z.infer<typeof apiUserSchema>;
+
+export type UserActivity = {
+  totalPosts: number;
+  completedTodos: number;
+  pendingTodos: number;
+};
+
+export type EnrichedUser = ApiUser & {
+  posts: ApiPost[];
+  todos: ApiTodo[];
+  activity: UserActivity;
+};

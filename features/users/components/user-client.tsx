@@ -3,7 +3,7 @@
 import { useParams, useRouter } from 'next/navigation';
 import fetcher from '@/lib/fetcher';
 import useSWR from 'swr';
-import { ApiUser } from '../model/user';
+import { ApiUser } from '../schema/user';
 import { Container } from '@/components/ui/container';
 import { Card } from '@/components/ui/card';
 import { Spinner } from '@/components/ui/spinner';
