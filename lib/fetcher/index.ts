@@ -1,4 +1,4 @@
-import fetcher from './fetcher'
-export type { FetchOptions, ApiResponse } from './types'
+import fetcher from './fetcher';
+export type { FetchOptions } from './types';
 
-export default fetcher
+export default fetcher;
