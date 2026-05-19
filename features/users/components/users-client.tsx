@@ -44,9 +44,6 @@ const UsersClient = ({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [sort, setSort] = useState<'asc' | 'desc' | 'none'>(
-    'none'
-  );
   const { data, isLoading, error } = useSWR(
     '/users',
     fetcher<ApiUser[]>
@@ -77,14 +74,6 @@ const UsersClient = ({
     let nextSort = 'asc';
     if (initialSort === 'asc') nextSort = 'desc';
     else if (initialSort === 'desc') nextSort = 'none';
-
-    setSort((prev) => {
-      if (prev === 'none') return 'asc';
-      if (prev === 'asc') return 'desc';
-      return 'none';
-    });
-
-    console.log('nextSort', nextSort);
 
     updateQueryParams('sort', nextSort);
   };
@@ -174,9 +163,9 @@ const UsersClient = ({
                 >
                   <div className="flex items-center">
                     <span>Name</span>
-                    {sort === 'asc' ? (
+                    {initialSort === 'asc' ? (
                       <ArrowDownZAIcon className="w-3.h-3.5 mx-1 h-3.5 text-indigo-500" />
-                    ) : sort === 'desc' ? (
+                    ) : initialSort === 'desc' ? (
                       <ArrowUpZAIcon className="w-3.h-3.5 mx-1 h-3.5 text-indigo-500" />
                     ) : (
                       <ArrowUpDownIcon className="w-3.h-3.5 mx-1 h-3.5 text-slate-700 opacity-50" />
@@ -190,7 +179,13 @@ const UsersClient = ({
             <TableBody>
               {(items || []).map((user: ApiUser, idx) => {
                 return (
-                  <TableRow key={user.id}>
+                  <TableRow
+                    key={user.id}
+                    onClick={() =>
+                      router.push(`/users/${user.id}`)
+                    }
+                    className="cursor-pointer"
+                  >
                     <TableCell>{user.name}</TableCell>
                     <TableCell>{user.email}</TableCell>
                     <TableCell>{user.website}</TableCell>
