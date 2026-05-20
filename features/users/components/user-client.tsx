@@ -60,7 +60,24 @@ const UserClient = () => {
             <span className="block sm:inline">
               Something went wrong. Please try again.
             </span>
-            <p>{error}</p>
+            <p>{error instanceof Error ? error.message : String(error)}</p>
+          </div>
+        </div>
+      </Container>
+    );
+  }
+
+  if (!data) {
+    return (
+      <Container>
+        <div className="flex min-h-screen w-full items-center justify-center">
+          <div
+            className="relative rounded border border-yellow-400 bg-yellow-100 px-4 py-3 text-yellow-700"
+            role="alert"
+          >
+            <span className="block sm:inline">
+              User not found.
+            </span>
           </div>
         </div>
       </Container>

@@ -6,8 +6,9 @@ import { ArrowLeftIcon } from 'lucide-react';
 export const UserClientSkeleton = () => {
   return (
     <Container className="max-w-3xl">
-      {/* navigation */}
-      <nav>
+      <div data-testid="user-details-loading">
+        {/* navigation */}
+        <nav>
         <div className="flex items-center gap-2 p-2 text-base text-gray-400">
           <ArrowLeftIcon className="h-4 w-4" />
           <span>Back</span>
@@ -111,6 +112,7 @@ export const UserClientSkeleton = () => {
             ))}
           </ul>
         </Card>
+      </div>
       </div>
     </Container>
   );

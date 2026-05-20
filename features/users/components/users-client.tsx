@@ -12,11 +12,6 @@ import {
   usePathname,
   useSearchParams,
 } from 'next/navigation';
-import {
-  ArrowUpDownIcon,
-  ArrowUpZAIcon,
-  ArrowDownZAIcon,
-} from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { EnrichedUser } from '@/features/users/schema/user';
 import {
@@ -27,7 +22,6 @@ import {
   TableRow,
   TableCell,
 } from '@/components/ui/table';
-import { Spinner } from '@/components/ui/spinner';
 import SearchBox from './search-box';
 import ActivityFilter, {
   type Filter,
@@ -292,7 +286,7 @@ const UsersClient = ({
             <span className="block sm:inline">
               Something went wrong. Please try again.
             </span>
-            <p>{error}</p>
+            <p>{error instanceof Error ? error.message : String(error)}</p>
           </div>
         </div>
       </Container>
@@ -352,6 +346,7 @@ const UsersClient = ({
                         router.push(`/users/${user.id}`)
                       }
                       className="cursor-pointer"
+                      data-testid="user-row"
                     >
                       <TableCell>
                         <div className="flex items-center space-x-1">
@@ -376,7 +371,7 @@ const UsersClient = ({
                   <TableCell colSpan={3}>
                     <div className="flex min-h-40 w-full items-center justify-center">
                       <span className="block sm:inline">
-                        No data available.
+                        {searchValue ? 'No users found.' : 'No data available.'}
                       </span>
                     </div>
                   </TableCell>

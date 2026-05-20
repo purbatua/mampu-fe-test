@@ -15,7 +15,10 @@ export const UsersClientSkeleton = () => {
   return (
     <Container>
       {/* section:search-filter-and-sort */}
-      <div className="my-4 grid grid-cols-1 items-center space-y-2 md:grid-cols-6 md:gap-4">
+      <div
+        data-testid="users-loading"
+        className="my-4 grid grid-cols-1 items-center space-y-2 md:grid-cols-6 md:gap-4"
+      >
         <div className="md:col-span-2">
           <Skeleton className="h-11 w-full rounded-md" />
         </div>
