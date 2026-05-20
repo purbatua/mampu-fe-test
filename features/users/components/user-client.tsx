@@ -219,6 +219,12 @@ const UserClient = () => {
             <button
               type="button"
               className="mx-auto cursor-pointer rounded-sm bg-slate-200 px-4 py-1.5 text-xs shadow-sm"
+              aria-expanded={expandedPosts}
+              aria-label={
+                expandedPosts
+                  ? 'Collapse user posts'
+                  : 'Expand user posts'
+              }
               onClick={() => setExpandedPosts(true)}
             >
               {(posts || []).length - 6} more posts
@@ -320,6 +326,12 @@ const UserClient = () => {
             <button
               type="button"
               className="mx-auto cursor-pointer rounded-sm bg-slate-200 px-4 py-1.5 text-xs shadow-sm"
+              aria-expanded={expandedTodos}
+              aria-label={
+                expandedTodos
+                  ? 'Collapse user todos'
+                  : 'Expand user todos'
+              }
               onClick={() => setExpandedTodos(true)}
             >
               {(todos || []).length - 6} more todos

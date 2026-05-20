@@ -324,8 +324,8 @@ const UsersClient = ({
         <div className="w-full overflow-x-auto">
           <Table className="bg-gray-50">
             <TableHeader className="bg-muted-foreground/15">
-              <TableRow>
-                <TableHead>
+              <TableRow className="border-b border-slate-300">
+                <TableHead scope="col">
                   <div className="flex items-center">
                     <span>Name</span>
                     <span className="inline pl-1 md:hidden">
@@ -333,10 +333,13 @@ const UsersClient = ({
                     </span>
                   </div>
                 </TableHead>
-                <TableHead className="hidden md:table-cell">
+                <TableHead
+                  scope="col"
+                  className="hidden md:table-cell"
+                >
                   Email
                 </TableHead>
-                <TableHead>Website</TableHead>
+                <TableHead scope="col">Website</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

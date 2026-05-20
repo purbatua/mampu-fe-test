@@ -4,7 +4,10 @@ import { ComponentProps, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-type SearchBoxProps = Omit<ComponentProps<'input'>, 'value' | 'onChange'> & {
+type SearchBoxProps = Omit<
+  ComponentProps<'input'>,
+  'value' | 'onChange'
+> & {
   value: string;
   onChange: (value: string) => void;
 };
@@ -23,6 +26,9 @@ const SearchBox = ({
 
   return (
     <div className={cn('w-full', className)}>
+      <label htmlFor="search-users" className="sr-only">
+        Search users
+      </label>
       <div
         className={`relative flex items-center rounded-md border border-gray-300 bg-gray-100 transition-all duration-200 focus-within:border-transparent focus-within:ring-2 focus-within:ring-blue-500 ${isFocused ? 'shadow-md' : 'shadow-sm'}`}
       >
@@ -48,7 +54,7 @@ const SearchBox = ({
           <button
             type="button"
             onClick={clearSearch}
-            className="pr-4 text-gray-400 transition-colors hover:text-gray-600 cursor-pointer"
+            className="cursor-pointer pr-4 text-gray-400 transition-colors hover:text-gray-600"
           >
             <X className="h-5 w-5" />
           </button>

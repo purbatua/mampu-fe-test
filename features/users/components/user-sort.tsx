@@ -21,6 +21,9 @@ const UsersSortSelect = ({
 }: UsersSortSelectProps) => {
   return (
     <div className={cn('w-full', className)}>
+      <label htmlFor="sort-users" className="sr-only">
+        Sort users
+      </label>
       <div
         className={cn([
           'relative flex items-center',

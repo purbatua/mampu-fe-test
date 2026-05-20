@@ -34,7 +34,7 @@ const ActivityFilter = ({
             <button
               type="button"
               className={cn(
-                'flex cursor-pointer items-center justify-center space-x-1 border px-3 py-1 text-sm font-medium transition-colors',
+                'flex cursor-pointer items-center justify-center space-x-1 border px-3 py-1 text-sm font-medium transition-colors focus-within:border-transparent focus-within:ring-2 focus-within:ring-blue-500 focus-visible:outline-none',
                 value && value.key === item.key
                   ? 'rounded-md border-slate-200 bg-white text-slate-900 shadow-md'
                   : 'border-transparent text-slate-600'
