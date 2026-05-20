@@ -24,6 +24,18 @@ export default async function fetcher<T>(
       : `${baseUrl}${endpoint}`
   );
 
+  if (params) {
+    Object.entries(params).forEach(([key, val]) => {
+      if (val !== undefined) {
+        if (Array.isArray(val)) {
+          val.forEach((v) => url.searchParams.append(key, String(v)));
+        } else {
+          url.searchParams.append(key, String(val));
+        }
+      }
+    });
+  }
+
   // 2. Prepare Headers
   const headers = new Headers(customHeaders);
 
@@ -56,7 +68,7 @@ export default async function fetcher<T>(
 
     // Handle HTTP errors
     if (!response.ok) {
-      let errorMsg = `Fetch failed: ${response.status} ${response.statusText}`;
+      const errorMsg = `Fetch failed: ${response.status} ${response.statusText}`;
 
       console.error(
         `[FETCHER] API Error ${url.pathname}:`,

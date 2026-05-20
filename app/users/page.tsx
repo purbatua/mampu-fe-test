@@ -15,6 +15,7 @@ const UsersPage = async ({ searchParams }: PageProps) => {
   const resolvedParams = await searchParams;
   const search = (resolvedParams.search as string) || '';
   const sort = (resolvedParams.sort as string) || 'none';
+  const filter = (resolvedParams.filter as string) || 'all';
 
   const [users, posts, todos] = await Promise.all([
     getUsers(),
@@ -27,10 +28,6 @@ const UsersPage = async ({ searchParams }: PageProps) => {
     todos,
   });
 
-  console.log(enrichUsers);
-
-  // const usersPromise = getUsers();
-
   return (
     <SWRConfig
       value={{
@@ -42,6 +39,7 @@ const UsersPage = async ({ searchParams }: PageProps) => {
       <UsersClient
         initialSearch={search}
         initialSort={sort}
+        initialFilter={filter}
       />
 
       {/* <pre>{JSON.stringify(enrichUsers, null, 2)}</pre> */}

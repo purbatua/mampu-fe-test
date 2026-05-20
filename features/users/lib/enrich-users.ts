@@ -8,11 +8,28 @@ type EnrichUsersParams = {
   todos: ApiTodo[];
 };
 
+export type EnrichedUsersWithMetadata = {
+  users: EnrichedUser[];
+  metadata: {
+    mostActivePostersTotal: number;
+    // mostPendingTodosTotal: number;
+    hasPendingTodosTotal: number;
+    noCompletedTodosTotal: number;
+  };
+};
+
 export const enrichUsers = ({
   users,
   posts,
   todos,
-}: EnrichUsersParams): EnrichedUser[] => {
+}: EnrichUsersParams): EnrichedUsersWithMetadata => {
+  const metadata = {
+    mostActivePostersTotal: 0,
+    mostPendingTodosTotal: 0,
+    hasPendingTodosTotal: 0,
+    noCompletedTodosTotal: 0,
+  };
+
   // Posts
   const postsByUserId = new Map<number, ApiPost[]>();
   for (const post of posts) {
@@ -31,7 +48,7 @@ export const enrichUsers = ({
     todosByUserId.set(todo.userId, current);
   }
 
-  return users.map((user) => {
+  const enrichedUsers = users.map((user) => {
     const userPosts = postsByUserId.get(user.id) ?? [];
     const userTodos = todosByUserId.get(user.id) ?? [];
 
@@ -43,6 +60,24 @@ export const enrichUsers = ({
       }
     }
 
+    const pendingTodos = userTodos.length - completedTodos;
+
+    if (userPosts.length >= 10) {
+      metadata.mostActivePostersTotal++;
+    }
+
+    // if (pendingTodos >= 5) {
+    //   metadata.mostPendingTodosTotal++;
+    // }
+
+    if (pendingTodos > 0) {
+      metadata.hasPendingTodosTotal++;
+    }
+
+    if (completedTodos === 0) {
+      metadata.noCompletedTodosTotal++;
+    }
+
     return {
       ...user,
       posts: userPosts,
@@ -50,8 +85,13 @@ export const enrichUsers = ({
       activity: {
         totalPosts: userPosts.length,
         completedTodos,
-        pendingTodos: userTodos.length - completedTodos,
+        pendingTodos,
       },
     };
   });
+
+  return {
+    users: enrichedUsers,
+    metadata,
+  };
 };
