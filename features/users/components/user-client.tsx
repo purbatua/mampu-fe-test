@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import fetcher from '@/lib/fetcher';
 import useSWR from 'swr';
@@ -15,7 +16,7 @@ import {
   CircleIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
+import UserClientSkeleton from './user-client-skeleton';
 
 const UserClient = () => {
   const { id } = useParams() as { id?: string };
@@ -45,13 +46,7 @@ const UserClient = () => {
   );
 
   if (isLoading) {
-    return (
-      <Container>
-        <div className="flex min-h-screen w-full items-center justify-center">
-          <Spinner className="size-8" />
-        </div>
-      </Container>
-    );
+    return <UserClientSkeleton />;
   }
 
   if (error) {

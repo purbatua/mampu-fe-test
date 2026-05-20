@@ -35,6 +35,7 @@ import ActivityFilter, {
 import { EnrichedUsersWithMetadata } from '../lib/enrich-users';
 import UserSort, { type SortOption } from './user-sort';
 import useDebounce from '@/hooks/use-debounce';
+import UsersClientSkeleton from './users-client-skeleton';
 
 type UsersClientProps = {
   initialSort: string;
@@ -277,13 +278,7 @@ const UsersClient = ({
   }, [data, initialSort, searchValue, initialFilter]);
 
   if (isLoading) {
-    return (
-      <Container>
-        <div className="flex min-h-screen w-full items-center justify-center">
-          <Spinner className="size-8" />
-        </div>
-      </Container>
-    );
+    return <UsersClientSkeleton />;
   }
 
   if (error) {
