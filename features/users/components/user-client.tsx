@@ -21,6 +21,7 @@ const UserClient = () => {
   const { id } = useParams() as { id?: string };
   const router = useRouter();
   const [expandedTodos, setExpandedTodos] = useState(false);
+  const [expandedPosts, setExpandedPosts] = useState(false);
 
   const { data, isLoading, error } = useSWR<ApiUser | null>(
     `/users/${id}`,
@@ -191,14 +192,43 @@ const UserClient = () => {
           )}
 
           <ul className="list-disc space-y-1 px-4">
-            {(posts || []).map((post: ApiPost) => (
-              <li key={post.id}>
-                <p className="line-clamp-1 font-medium">
-                  {post.title}
-                </p>
-              </li>
-            ))}
+            {(posts || [])
+              .slice(0, 6)
+              .map((post: ApiPost) => (
+                <li key={post.id}>
+                  <p className="line-clamp-1 font-medium">
+                    {post.title}
+                  </p>
+                </li>
+              ))}
+
+            {/* expanded posts */}
+            {expandedPosts &&
+              (posts || [])
+                .slice(7)
+                .map((post: ApiPost) => (
+                  <li key={post.id}>
+                    <p className="line-clamp-1 font-medium">
+                      {post.title}
+                    </p>
+                  </li>
+                ))}
           </ul>
+
+          <div
+            className={cn(
+              'my-4 flex w-full justify-center',
+              expandedPosts && 'hidden'
+            )}
+          >
+            <button
+              type="button"
+              className="mx-auto cursor-pointer rounded-sm bg-slate-200 px-4 py-1.5 text-xs shadow-sm"
+              onClick={() => setExpandedPosts(true)}
+            >
+              {(posts || []).length - 6} more posts
+            </button>
+          </div>
         </Card>
 
         {/* section:todos */}

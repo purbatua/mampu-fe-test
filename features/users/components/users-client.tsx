@@ -345,33 +345,45 @@ const UsersClient = ({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {(items || []).map((user: EnrichedUser) => {
-                return (
-                  <TableRow
-                    key={user.id}
-                    onClick={() =>
-                      router.push(`/users/${user.id}`)
-                    }
-                    className="cursor-pointer"
-                  >
-                    <TableCell>
-                      <div className="flex items-center space-x-1">
-                        <p className="text-sm font-medium">
-                          {user.name}
+              {(items || []).length > 0 ? (
+                items.map((user: EnrichedUser) => {
+                  return (
+                    <TableRow
+                      key={user.id}
+                      onClick={() =>
+                        router.push(`/users/${user.id}`)
+                      }
+                      className="cursor-pointer"
+                    >
+                      <TableCell>
+                        <div className="flex items-center space-x-1">
+                          <p className="text-sm font-medium">
+                            {user.name}
+                          </p>
+                        </div>
+                        <p className="text-muted-foreground block text-sm md:hidden">
+                          {user.email}
                         </p>
-                      </div>
-                      <p className="text-muted-foreground block text-sm md:hidden">
+                        <p className="mt-1 text-xs leading-relaxed text-indigo-500">{`${user.activity.totalPosts} posts • ${user.activity.completedTodos} completed • ${user.activity.pendingTodos} pending`}</p>
+                      </TableCell>
+                      <TableCell className="hidden md:table-cell">
                         {user.email}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-indigo-500">{`${user.activity.totalPosts} posts • ${user.activity.completedTodos} completed • ${user.activity.pendingTodos} pending`}</p>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      {user.email}
-                    </TableCell>
-                    <TableCell>{user.website}</TableCell>
-                  </TableRow>
-                );
-              })}
+                      </TableCell>
+                      <TableCell>{user.website}</TableCell>
+                    </TableRow>
+                  );
+                })
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={3}>
+                    <div className="flex min-h-40 w-full items-center justify-center">
+                      <span className="block sm:inline">
+                        No data available.
+                      </span>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </div>

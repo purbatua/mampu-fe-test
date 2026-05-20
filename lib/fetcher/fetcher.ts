@@ -1,5 +1,17 @@
 import { FetchOptions } from './types';
 
+export class FetchError extends Error {
+  status: number;
+  info: unknown;
+
+  constructor(message: string, status: number, info: unknown) {
+    super(message);
+    this.name = 'FetchError';
+    this.status = status;
+    this.info = info;
+  }
+}
+
 const API_BASE_URL =
   process.env.API_BASE_URL ||
   'https://jsonplaceholder.typicode.com';
@@ -68,23 +80,49 @@ export default async function fetcher<T>(
 
     // Handle HTTP errors
     if (!response.ok) {
-      const errorMsg = `Fetch failed: ${response.status} ${response.statusText}`;
+      let info: unknown = null;
+      try {
+        info = await response.json();
+      } catch {
+        try {
+          info = await response.text();
+        } catch {
+          // ignore
+        }
+      }
+
+      let errorMsg = `Fetch failed: ${response.status} ${response.statusText}`;
+      if (info && typeof info === 'object') {
+        const infoObj = info as Record<string, unknown>;
+        if (typeof infoObj.message === 'string') {
+          errorMsg = infoObj.message;
+        } else if (typeof infoObj.error === 'string') {
+          errorMsg = infoObj.error;
+        }
+      } else if (typeof info === 'string' && info.trim() !== '') {
+        errorMsg = info;
+      }
 
       console.error(
         `[FETCHER] API Error ${url.pathname}:`,
         errorMsg
       );
 
-      throw new Error('Request failed');
+      throw new FetchError(errorMsg, response.status, info);
     }
 
     return response.json();
   } catch (e) {
+    if (e instanceof FetchError) {
+      throw e;
+    }
+
+    const message = e instanceof Error ? e.message : 'Request failed';
     console.error(
       `[FETCHER] Network Error ${endpoint}:`,
-      e instanceof Error ? e.message : e
+      message
     );
 
-    throw new Error('Request failed');
+    throw new FetchError(message, 0, e);
   }
 }
